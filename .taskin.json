@@ -1,7 +1,7 @@
 {
   "version": "1.0.3",
   "automation": {
-    "level": "autopilot",
+    "level": "assisted",
     "autoSync": true,
     "ciSkipTag": "[skip ci]"
   },
