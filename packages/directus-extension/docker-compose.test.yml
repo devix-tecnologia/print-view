@@ -1,0 +1,50 @@
+# ⚠️ TEST COMPOSE — NOT FOR PRODUCTION
+#
+# A real Directus (SQLite in tmpfs, ephemeral) with the print-view bundle
+# mounted, to check the hook creating `print_settings`, the `print` layout on a
+# demo collection and the composed sheet. Port 8096 (DIRECTUS_TEST_PORT).
+#
+# The state (demo collection, items, roles, users, print_settings row, preset)
+# is recreated on every boot by `scripts/seed.ts`.
+
+services:
+  directus:
+    image: directus/directus:${DIRECTUS_VERSION:-11.17.4}
+    container_name: print-view-directus-test
+    ports:
+      - "${DIRECTUS_TEST_PORT:-8096}:8055"
+    environment:
+      DB_CLIENT: "sqlite3"
+      DB_FILENAME: "/directus/database/data.db"
+      KEY: "test-key-print"
+      SECRET: "test-secret-print"
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "PrintTest123!"
+      PUBLIC_URL: "http://localhost:${DIRECTUS_TEST_PORT:-8096}"
+      STORAGE_LOCATIONS: "local"
+      STORAGE_LOCAL_ROOT: "/directus/uploads"
+      EXTENSIONS_AUTO_RELOAD: "false"
+      TELEMETRY: "false"
+      RATE_LIMITER_ENABLED: "false"
+      CACHE_ENABLED: "false"
+      LOG_LEVEL: "info"
+      WEBSOCKETS_ENABLED: "false"
+      DB_POOL_MIN: "0"
+      DB_POOL_MAX: "5"
+    volumes:
+      - ./dist:/directus/extensions/print-view/dist:ro
+      - ./package.json:/directus/extensions/print-view/package.json:ro
+    tmpfs:
+      - /directus/database:rw,noexec,nosuid,size=128M,mode=777
+      - /directus/uploads:rw,noexec,nosuid,size=64M,mode=777
+    healthcheck:
+      test:
+        - CMD
+        - sh
+        - -c
+        - "wget --no-verbose --tries=1 --spider http://0.0.0.0:8055/server/health"
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 180s
+    restart: "no"

@@ -1,0 +1,90 @@
+{
+  "name": "@devix-tecnologia/print-view",
+  "description": "Print layout for Directus: cards with selection, print one/selected/all, and a sheet for the print shop (bleed, crop marks, copies), configured per collection in print_settings (hook + layout + module)",
+  "icon": "print",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-extension-bundle",
+    "directus-extension-layout",
+    "print",
+    "print-view",
+    "bleed",
+    "crop-marks"
+  ],
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
+  "directus:extension": {
+    "type": "bundle",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "entries": [
+      {
+        "type": "hook",
+        "name": "print-setup",
+        "source": "src/hook/index.ts"
+      },
+      {
+        "type": "layout",
+        "name": "print",
+        "source": "src/layout/index.ts"
+      },
+      {
+        "type": "module",
+        "name": "print-sheet",
+        "source": "src/module/index.ts"
+      }
+    ],
+    "host": "^11.17.4"
+  },
+  "scripts": {
+    "validate": "directus-extension validate",
+    "test": "vitest run",
+    "test:dev": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "build": "rm -rf dist && directus-extension build",
+    "pack": "pnpm pack --pack-destination build",
+    "dev": "directus-extension build -w --no-minify --sourcemap",
+    "link": "directus-extension link",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "verify:env-up": "docker compose -f docker-compose.test.yml up -d --wait",
+    "verify:env-down": "docker compose -f docker-compose.test.yml down -v --remove-orphans",
+    "verify:seed": "node scripts/seed.ts",
+    "verify": "pnpm run build && pnpm run verify:env-up && pnpm run verify:seed",
+    "storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6010",
+    "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build"
+  },
+  "devDependencies": {
+    "@devix-tecnologia/directus-schema-sdk": "link:../../../devix-stack-novo/packages/directus-schema-sdk",
+    "@devix-tecnologia/print-view-contract": "workspace:^",
+    "@directus/constants": "^14.4.1",
+    "@directus/extensions-sdk": "^18.0.2",
+    "@directus/types": "^16.1.0",
+    "@storybook/addon-docs": "^10.6.0",
+    "@storybook/vue3-vite": "^10.6.0",
+    "@storytype/components": "^0.4.0",
+    "@types/node": "^24.13.2",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vitest/coverage-v8": "^4.1.8",
+    "@vue/test-utils": "^2.4.11",
+    "jsdom": "^27.4.0",
+    "storybook": "^10.6.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8",
+    "vue-i18n": "^11.1.12",
+    "vue-router": "^4.6.4"
+  },
+  "dependencies": {
+    "vue": "^3.5.43"
+  },
+  "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)"
+}

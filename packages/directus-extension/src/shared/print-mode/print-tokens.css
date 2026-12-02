@@ -1,0 +1,11 @@
+.print-sheet-page {
+  --print-view-ink: #071d35;
+  --print-view-ink-2: color-mix(in srgb, var(--print-view-ink) 92%, #ffffff);
+  --print-view-muted: #4a5c70;
+}
+
+.print-sheet-page.print-view-bw {
+  --print-view-ink: #111111;
+  --print-view-ink-2: #1b1b1b;
+  --print-view-muted: #555555;
+}

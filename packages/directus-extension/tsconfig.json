@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": false,
+    "checkJs": false,
+    "declaration": false,
+    "declarationMap": false,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "target": "ES2022",
+    "types": ["node", "vitest/globals"]
+  },
+  "exclude": ["node_modules", "dist", "build", "storybook-static", "*.tgz"],
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    "src/**/*",
+    "src/**/*.vue",
+    ".storybook/**/*",
+    "scripts/**/*",
+    "*.config.*"
+  ]
+}
