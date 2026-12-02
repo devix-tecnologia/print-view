@@ -44,10 +44,9 @@ Cada item depende de decisão de Sidarta Veloso.
    no caminho padrão, e um CI não instala.
 3. **Repositório no GitHub.** Criado em
    [devix-tecnologia/print-view](https://github.com/devix-tecnologia/print-view),
-   privado, com a `develop` como branch padrão. Falta decidir se fica público,
-   acrescentar `publishConfig` (registry e
-   `access: public`, como na devix-stack) e o fluxo de publicação com trusted
-   publishing.
+   público, com a `develop` como branch padrão. Falta acrescentar
+   `publishConfig` (registry e `access: public`, como na devix-stack) e o fluxo
+   de publicação com trusted publishing.
 4. **npm.** Publicar `@devix-tecnologia/print-view-contract` antes do bundle;
    o bundle o embute no build, então ele só precisa estar publicado para quem
    quiser o contrato sozinho.
