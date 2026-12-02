@@ -20,3 +20,14 @@ README abre com o banner no padrão dos repositórios da Devix (PNG 1280x420 com
 ## Notes
 
 A primeira versão de um pacote novo no npm sai pela sessão do npm de Sidarta Veloso (o npm só aceita trusted publisher em pacote que já existe); as seguintes saem pelo workflow.
+
+Dependências conferidas em 02/12/2026: Storybook 10.6.10, Vitest 5, jsdom 31 e
+Playwright 1.65. Ficam onde estão, de propósito:
+
+- `vue` 3.5.43 exato: o `@directus/extensions-sdk` fixa essa versão, e outra
+  divide os tipos do Vue em duas cópias. No Directus o Vue é o do app.
+- `typescript` 5.9: o compilador de SFC do Vue usa a API JS do TypeScript para
+  resolver os tipos de `defineProps`, e a 7 não tem essa API.
+- `@directus/types` 16 e `vue-router` 4: o Directus 11.17.4 traz os types 15 e
+  o vue-router 4; as versões novas são de outro host.
+- `@types/node` 24: acompanha o Node 24 do `.tool-versions`.

@@ -23,11 +23,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.14",
-    "@types/node": "^24.13.5",
-    "playwright": "1.61.1",
+    "@types/node": "^24",
+    "playwright": "^1.65.1",
     "taskin": "^5.3.2",
     "turbo": "^2.10.13",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.8"
+    "vitest": "^5.1.2"
   }
 }

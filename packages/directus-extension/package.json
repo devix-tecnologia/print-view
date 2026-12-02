@@ -69,22 +69,22 @@
     "@directus/constants": "^14.4.1",
     "@directus/extensions-sdk": "^18.0.2",
     "@directus/types": "^16.1.0",
-    "@storybook/addon-docs": "^10.6.0",
-    "@storybook/vue3-vite": "^10.6.0",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/vue3-vite": "^10.6.10",
     "@storytype/components": "^0.7.0",
-    "@types/node": "^24.13.2",
+    "@types/node": "^24",
     "@vitejs/plugin-vue": "^6.0.7",
-    "@vitest/coverage-v8": "^4.1.8",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.11",
-    "jsdom": "^27.4.0",
-    "storybook": "^10.6.0",
+    "jsdom": "^31.0.1",
+    "storybook": "^10.6.10",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.8",
+    "vitest": "^5.1.2",
     "vue-i18n": "^11.1.12",
     "vue-router": "^4.6.4"
   },
   "dependencies": {
-    "vue": "^3.5.43"
+    "vue": "3.5.43"
   },
   "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
   "repository": {
