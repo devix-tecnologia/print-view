@@ -1,0 +1,37 @@
+{
+  "name": "@devix-tecnologia/print-view-contract",
+  "version": "0.1.0",
+  "description": "Contrato do Print View para o Directus: a coleção print_settings, seus padrões, os templates de URL e as opções de folha, em TypeScript puro, para outras extensões citarem sem depender do bundle",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
+  "keywords": [
+    "directus",
+    "print",
+    "print-view",
+    "contract"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8"
+  }
+}
