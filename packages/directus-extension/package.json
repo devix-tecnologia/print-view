@@ -55,7 +55,7 @@
     "dev": "directus-extension build -w --no-minify --sourcemap",
     "link": "directus-extension link",
     "lint": "biome check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node node_modules/typescript-native/bin/tsc --noEmit",
     "verify:env-up": "docker compose -f docker-compose.test.yml up -d --wait",
     "verify:env-down": "docker compose -f docker-compose.test.yml down -v --remove-orphans",
     "verify:seed": "node scripts/seed.ts",
@@ -78,7 +78,8 @@
     "@vue/test-utils": "^2.4.11",
     "jsdom": "^31.0.1",
     "storybook": "^10.6.10",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
+    "typescript-native": "npm:typescript@^7.0.2",
     "vitest": "^5.1.2",
     "vue-i18n": "^11.1.12",
     "vue-router": "^4.6.4"

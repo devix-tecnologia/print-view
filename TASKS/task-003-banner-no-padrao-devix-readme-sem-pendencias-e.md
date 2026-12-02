@@ -26,8 +26,11 @@ Playwright 1.65. Ficam onde estão, de propósito:
 
 - `vue` 3.5.43 exato: o `@directus/extensions-sdk` fixa essa versão, e outra
   divide os tipos do Vue em duas cópias. No Directus o Vue é o do app.
-- `typescript` 5.9: o compilador de SFC do Vue usa a API JS do TypeScript para
-  resolver os tipos de `defineProps`, e a 7 não tem essa API.
+- TypeScript em duas versões: `typescript` 6.0 é o que as ferramentas carregam
+  (o compilador de SFC do Vue usa a API JS para resolver os tipos de
+  `defineProps`, e a API da 7 ainda é `typescript/unstable/*`), e
+  `typescript-native` (a 7) é o `tsc` do typecheck e do build do contrato,
+  chamado pelo caminho. Sai a 6.0 quando o Vue usar a API da 7.
 - `@directus/types` 16 e `vue-router` 4: o Directus 11.17.4 traz os types 15 e
   o vue-router 4; as versões novas são de outro host.
 - `@types/node` 24: acompanha o Node 24 do `.tool-versions`.

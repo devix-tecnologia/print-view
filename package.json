@@ -2,7 +2,7 @@
   "name": "print-view",
   "version": "0.1.0",
   "private": true,
-  "description": "Monorepo do Print View: layout de impressão genérico para o Directus e o contrato que outras extensões citam",
+  "description": "Monorepo do Print View: layout de impress\u00e3o gen\u00e9rico para o Directus e o contrato que outras extens\u00f5es citam",
   "license": "MIT",
   "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
   "repository": {
@@ -27,7 +27,8 @@
     "playwright": "^1.65.1",
     "taskin": "^5.3.2",
     "turbo": "^2.10.13",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
+    "typescript-native": "npm:typescript@^7.0.2",
     "vitest": "^5.1.2"
   }
 }
