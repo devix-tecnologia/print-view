@@ -1,0 +1,58 @@
+name: Publicar no npm
+
+# Publica toda versão de pacote que ainda não está no npm, a cada push na main
+# (ou à mão). Para lançar, suba o `version` do package.json do pacote e integre
+# na main: o job publica o que estiver pendente e pula o que já está lá.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Só simular, sem publicar
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-npm
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    name: Publicar pacotes pendentes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC: trusted publishing e proveniência
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Só publica o que está na main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::$GITHUB_SHA não está na main"; exit 1; }
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+
+      # Trusted publishing exige npm 11.5.1 ou mais novo.
+      - run: npm install -g npm@11.6.2
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+
+      - name: Publicar
+        env:
+          PUBLICAR_DRY_RUN: ${{ inputs.dry-run && '1' || '' }}
+        run: pnpm -r --workspace-concurrency=1 exec "$GITHUB_WORKSPACE/.github/scripts/publicar-pendentes.sh"

@@ -1,8 +1,13 @@
+![print-view](https://raw.githubusercontent.com/devix-tecnologia/print-view/HEAD/docs/banner.png)
+
+[![npm](https://img.shields.io/npm/v/@devix-tecnologia/print-view-contract)](https://www.npmjs.com/package/@devix-tecnologia/print-view-contract)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/devix-tecnologia/print-view/blob/HEAD/LICENSE)
+
 # Print View — contract
 
 `@devix-tecnologia/print-view-contract`
 
-The contract of the [Print View](../directus-extension/README.md) Directus
+The contract of the [Print View](https://github.com/devix-tecnologia/print-view/tree/HEAD/packages/directus-extension) Directus
 extension, in plain TypeScript and with no runtime dependency: what another
 extension needs to provision its own row in `print_settings` or to build the
 URLs the layout builds, without depending on the bundle.

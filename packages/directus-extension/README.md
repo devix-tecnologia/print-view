@@ -1,3 +1,9 @@
+![print-view](https://raw.githubusercontent.com/devix-tecnologia/print-view/HEAD/docs/banner.png)
+
+[![npm](https://img.shields.io/npm/v/@devix-tecnologia/print-view)](https://www.npmjs.com/package/@devix-tecnologia/print-view)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/devix-tecnologia/print-view/blob/HEAD/LICENSE)
+[![Directus](https://img.shields.io/badge/Directus-11.17.4%2B-6644FF)](https://directus.io)
+
 # 🖨️ Print View — Directus extension
 
 `@devix-tecnologia/print-view`
@@ -13,9 +19,9 @@ everything it knows about a collection comes from that collection's row in
 
 ## Install
 
-Directus 11.17.4 or newer (`host: ^11.17.4`). Copy the built bundle into the
-extensions folder — `dist/` plus `package.json` — as
-`extensions/print-view/`, or install the package once it is on npm. On boot the
+Directus 11.17.4 or newer (`host: ^11.17.4`). Install the package
+(`pnpm add @devix-tecnologia/print-view`), or copy the built bundle — `dist/`
+plus `package.json` — into the extensions folder as `extensions/print-view/`. On boot the
 hook creates `print_settings`; then:
 
 1. add one row to `print_settings` per collection you want to print (below);

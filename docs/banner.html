@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+    :root {
+      --verde: #00e02a;
+      --grafite: #3d4d57;
+      --escuro: #1f2f38;
+      --escuro-2: #2a3b45;
+      --cinza: #5d6b74;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html,
+    body {
+      width: 1280px;
+      height: 420px;
+      background: transparent;
+    }
+    .banner {
+      position: relative;
+      width: 1280px;
+      height: 420px;
+      overflow: hidden;
+      border-radius: 24px;
+      font-family: Poppins, system-ui, sans-serif;
+      background:
+        radial-gradient(
+          circle at 1px 1px,
+          rgb(61 77 87 / 16%) 1.2px,
+          transparent 0
+        )
+        0 0 / 22px 22px,
+        linear-gradient(160deg, #f6f9f7 0%, #edf2f0 60%, #e6ecea 100%);
+    }
+    .logo {
+      position: absolute;
+      left: 40px;
+      top: 26px;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--verde);
+    }
+    .logo span {
+      color: #b9c3c8;
+      font-weight: 600;
+    }
+    .handle {
+      position: absolute;
+      right: 40px;
+      top: 34px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #8e9aa1;
+    }
+    .titulo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 62px;
+      letter-spacing: 1px;
+      color: var(--grafite);
+    }
+    .titulo i {
+      font-style: normal;
+      color: var(--verde);
+    }
+    .faixa {
+      position: absolute;
+      left: 50%;
+      top: 128px;
+      transform: translateX(-50%);
+      background: var(--verde);
+      color: var(--escuro);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 5px;
+      padding: 8px 40px;
+      white-space: nowrap;
+    }
+    .mesa {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 176px;
+      height: 168px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+    }
+    .cartao {
+      position: relative;
+      width: 112px;
+      height: 140px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 10px 22px rgb(31 47 56 / 18%);
+    }
+    .cartao svg {
+      width: 40px;
+      height: 40px;
+    }
+    .escuro {
+      background: var(--escuro);
+    }
+    .verde {
+      background: var(--verde);
+      color: var(--escuro);
+    }
+    .medio {
+      background: var(--cinza);
+    }
+    .check {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid rgb(255 255 255 / 70%);
+    }
+    .check.on {
+      background: #fff;
+      border-color: #fff;
+    }
+    .check.on::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      width: 4px;
+      height: 8px;
+      border: solid var(--escuro);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+    .verde .check {
+      border-color: rgb(31 47 56 / 60%);
+    }
+    .seta {
+      color: var(--grafite);
+      opacity: 0.55;
+      font-size: 34px;
+      font-weight: 800;
+    }
+    .folha {
+      position: relative;
+      width: 150px;
+      height: 164px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px rgb(31 47 56 / 22%);
+      transform: rotate(4deg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 18px;
+    }
+    .celula {
+      position: relative;
+      background: var(--escuro);
+      border-radius: 2px;
+    }
+    .celula.v {
+      background: var(--verde);
+    }
+    .celula::before,
+    .celula::after {
+      content: "";
+      position: absolute;
+      border: 0 solid #9aa6ad;
+    }
+    .celula::before {
+      left: -7px;
+      top: -7px;
+      width: 5px;
+      height: 5px;
+      border-right-width: 1.5px;
+      border-bottom-width: 1.5px;
+    }
+    .celula::after {
+      right: -7px;
+      bottom: -7px;
+      width: 5px;
+      height: 5px;
+      border-left-width: 1.5px;
+      border-top-width: 1.5px;
+    }
+    .copias {
+      position: absolute;
+      right: -26px;
+      top: -12px;
+      background: #fff;
+      color: var(--escuro);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgb(31 47 56 / 18%);
+      transform: rotate(-4deg);
+    }
+    .copias b {
+      color: var(--verde);
+    }
+    .base {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70px;
+      background: var(--escuro);
+      border-top: 3px solid var(--verde);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+    .base b {
+      color: var(--verde);
+    }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <div class="logo"><span>{</span> DEVIX <span>}</span></div>
+      <div class="handle">@DEVIX-TECNOLOGIA</div>
+      <h1 class="titulo">PRINT-VIEW<i>.</i></h1>
+      <div class="faixa">IMPRESSÃO DE QUALQUER COLEÇÃO NO DIRECTUS</div>
+
+      <div class="mesa">
+        <div class="cartao escuro">
+          <span class="check on"></span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <circle cx="12" cy="10" r="3" />
+            <path d="M8 17c1-2 2.5-3 4-3s3 1 4 3" />
+          </svg>
+          crachá
+        </div>
+        <div class="cartao verde">
+          <span class="check on"></span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z" />
+            <circle cx="8" cy="8" r="1.5" />
+          </svg>
+          etiqueta
+        </div>
+        <div class="cartao medio">
+          <span class="check"></span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="9" r="6" />
+            <path d="m9 14-2 7 5-3 5 3-2-7" />
+          </svg>
+          certificado
+        </div>
+        <div class="seta">→</div>
+        <div class="folha">
+          <div class="celula"></div>
+          <div class="celula v"></div>
+          <div class="celula v"></div>
+          <div class="celula"></div>
+          <span class="copias"><b>×2</b> cópias</span>
+        </div>
+        <div class="seta">→</div>
+        <div class="cartao escuro">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 9V3h12v6" />
+            <rect x="3" y="9" width="18" height="8" rx="2" />
+            <path d="M6 14h12v7H6z" />
+          </svg>
+          A4 · A3
+        </div>
+      </div>
+
+      <div class="base">
+        <span><b>#</b>directus</span><span><b>#</b>impressão</span
+        ><span><b>#</b>sangria</span><span><b>#</b>marcas-de-corte</span
+        ><span><b>#</b>vue</span>
+      </div>
+    </div>
+  </body>
+</html>

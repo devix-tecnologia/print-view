@@ -91,5 +91,10 @@
     "type": "git",
     "url": "https://github.com/devix-tecnologia/print-view",
     "directory": "packages/directus-extension"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "@devix-tecnologia:registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

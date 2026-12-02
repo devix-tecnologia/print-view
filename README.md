@@ -1,14 +1,34 @@
+![print-view](docs/banner.png)
+
+[![npm](https://img.shields.io/npm/v/@devix-tecnologia/print-view)](https://www.npmjs.com/package/@devix-tecnologia/print-view)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-yellow.svg)](LICENSE)
+[![Directus](https://img.shields.io/badge/Directus-11.17.4%2B-6644FF)](https://directus.io)
+
 # print-view
 
 Layout de impressão genérico para o Directus 11: cartões com seleção, imprimir
 um item, os marcados ou todos, e a folha para a gráfica (sangria, marcas de
-corte, cópias, A4/A3/personalizada). Cada coleção se configura por uma linha em
-`print_settings`, que a extensão cria sozinha.
+corte, cópias, A4/A3/personalizada, colorido ou preto e branco). Cada coleção
+se configura por uma linha em `print_settings`, que a extensão cria sozinha.
 
 | pacote                                                                  | o que é                                                                        |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | [`@devix-tecnologia/print-view`](packages/directus-extension/README.md) | o bundle do Directus: hook `print-setup`, layout `print`, módulo `print-sheet` |
 | [`@devix-tecnologia/print-view-contract`](packages/contract/README.md)  | o contrato em TypeScript puro, para outras extensões citarem sem o bundle      |
+
+A folha composta e o modo preto e branco vêm do
+[`@storytype/components`](https://www.npmjs.com/package/@storytype/components)
+(`PrintSheetGrid`, `usePrintMode`), que servem também a projetos sem Directus.
+
+## Instalação
+
+```bash
+pnpm add @devix-tecnologia/print-view
+```
+
+Ou copie `dist/` e `package.json` do pacote para `extensions/print-view/` do
+Directus. A configuração por coleção está no
+[README da extensão](packages/directus-extension/README.md).
 
 ## Desenvolvimento
 
@@ -22,45 +42,17 @@ pnpm lint         # biome
 pnpm typecheck
 pnpm storybook    # porta 6010, com en-US/pt-BR na barra
 pnpm verify       # Directus 11.17.4 em Docker na porta 8096, com seed e provas
+pnpm banner       # gera docs/banner.png a partir de docs/banner.html
 ```
-
-O provisionamento de `print_settings` usa o `@devix-tecnologia/directus-schema-sdk`
-da devix-stack. Enquanto ele não está no npm, a dependência aponta para o
-checkout local em `../devix-stack-novo/packages/directus-schema-sdk` (caminho
-padrão das máquinas), que precisa do `dist` gerado: `pnpm --filter
-@devix-tecnologia/directus-schema-sdk build` dentro da devix-stack.
 
 Tarefas no taskin (`TASKS/`), na `develop`.
 
-## O que falta para publicar
+## Publicação
 
-Cada item depende de decisão de Sidarta Veloso.
+Cada pacote sai no npm quando a versão do `package.json` dele chega à `main`:
+o workflow `publicar.yml` publica o que ainda não está lá, por trusted
+publishing, com proveniência.
 
-1. **Licença.** MIT, como a devix-stack (`LICENSE` na raiz e em cada pacote,
-   para entrar no tarball do npm).
-2. **`@devix-tecnologia/directus-schema-sdk` no npm.** Publicar a 0.1.0 da
-   devix-stack e trocar o `link:` do `packages/directus-extension/package.json`
-   por `^0.1.0`. Até lá, este repositório só instala onde a devix-stack estiver
-   no caminho padrão, e um CI não instala.
-3. **Repositório no GitHub.** Criado em
-   [devix-tecnologia/print-view](https://github.com/devix-tecnologia/print-view),
-   público, com a `develop` como branch padrão. Falta acrescentar
-   `publishConfig` (registry e `access: public`, como na devix-stack) e o fluxo
-   de publicação com trusted publishing.
-4. **npm.** Publicar `@devix-tecnologia/print-view-contract` antes do bundle;
-   o bundle o embute no build, então ele só precisa estar publicado para quem
-   quiser o contrato sozinho.
-5. **Troca no projeto de origem.** O primeiro consumidor ainda usa a cópia
-   antiga da extensão; trocar pelo pacote é um passo à parte, com as regras
-   daquele repositório. O que muda para ele:
-   - o pacote e o caminho do contrato (`@devix-tecnologia/print-view-contract`);
-   - os tipos ganharam o prefixo `I` (`IPrintSettings`, `ISheetOptions`,
-     `IUrlTemplateContext`);
-   - o modo de impressão e a folha composta vêm do `@storytype/components`
-     0.7.0 (`usePrintMode`, `PrintSheetGrid`): chave `storytype-print-mode` no
-     `localStorage`, classe `storytype-print-bw` e as variáveis
-     `--storytype-print-ink`, `--storytype-print-ink-2` e
-     `--storytype-print-muted`. Um fragmento que pintava com as variáveis do
-     tema de relatório precisa passar a usar estas para seguir o modo preto e
-     branco;
-   - a pasta da extensão no Directus passa a ser `extensions/print-view/`.
+## Licença
+
+[MIT](LICENSE) © Devix Tecnologia Ltda
