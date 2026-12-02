@@ -1,0 +1,12 @@
+packages:
+  - 'packages/*'
+
+# Quarentena: versão publicada há menos de 1 dia não entra no lockfile (mesmo
+# padrão da devix-stack).
+minimumReleaseAge: 1440
+
+allowBuilds:
+  esbuild: true
+  # vue-demi: o postinstall só escolhe o shim de Vue 2 ou 3; chega pelo
+  # @directus/extensions-sdk.
+  vue-demi: true

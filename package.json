@@ -1,0 +1,27 @@
+{
+  "name": "print-view",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo do Print View: layout de impressão genérico para o Directus e o contrato que outras extensões citam",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
+  "packageManager": "pnpm@12.3.4",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "check": "biome check --write .",
+    "verify": "pnpm --filter @devix-tecnologia/print-view verify",
+    "storybook": "pnpm --filter @devix-tecnologia/print-view storybook"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@types/node": "^24.13.5",
+    "taskin": "^5.3.2",
+    "turbo": "^2.10.13",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8"
+  }
+}

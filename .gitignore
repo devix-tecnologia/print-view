@@ -1,0 +1,19 @@
+**/node_modules/
+.turbo/
+**/.turbo/
+**/dist/
+**/build/
+**/storybook-static/
+coverage/
+*.tsbuildinfo
+*.tgz
+
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+
+.vscode/
+.idea/
+.DS_Store
+*.log
