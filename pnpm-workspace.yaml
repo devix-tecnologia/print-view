@@ -4,6 +4,10 @@ packages:
 # Quarentena: versão publicada há menos de 1 dia não entra no lockfile (mesmo
 # padrão da devix-stack).
 minimumReleaseAge: 1440
+# Pacotes do próprio Sidarta Veloso, publicados por ele para este repositório
+# usar logo em seguida: a quarentena não protege de nada aqui.
+minimumReleaseAgeExclude:
+  - "@storytype/components"
 
 allowBuilds:
   esbuild: true

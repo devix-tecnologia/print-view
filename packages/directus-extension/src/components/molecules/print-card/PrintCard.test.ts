@@ -113,7 +113,8 @@ describe('PrintCard — real art mode', () => {
     // the CSS was lifted out of the card and adopted once by the document
     expect(art.html()).not.toContain('<style');
     expect(
-      document.head.querySelector('[data-print-fragment-css]')?.textContent
+      document.head.querySelector('[data-storytype-print-fragment]')
+        ?.textContent
     ).toBe('.a{color:red}');
     // the art declares its own size in mm; the card only shrinks it
     const style = (art.element as HTMLElement).style;

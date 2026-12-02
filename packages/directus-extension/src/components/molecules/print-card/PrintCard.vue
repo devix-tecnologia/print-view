@@ -104,6 +104,11 @@
 
 <script setup lang="ts">
 import {
+  adoptFragmentCss,
+  splitFragment,
+} from '@storytype/components/utils/print-fragment';
+import { artScale, mmToPx } from '@storytype/components/utils/print-geometry';
+import {
   computed,
   nextTick,
   onBeforeUnmount,
@@ -112,11 +117,6 @@ import {
   watch,
 } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { artScale, mmToPx } from '../../../layout/art-scale.js';
-import {
-  adoptFragmentCss,
-  splitFragment,
-} from '../../../layout/fragment-css.js';
 import type { Item, ItemDownload } from '../../../layout/sheet-url.js';
 import { MESSAGES } from '../../../shared/messages.js';
 import type { PrintCardProps } from './PrintCard.types.js';

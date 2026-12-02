@@ -116,7 +116,7 @@ export const ROUTER_MOCK_COMPONENTS: Record<string, Component> = {
  * to nothing and a story looks unfinished. These are the default light theme's
  * values, plus the two app-level spacing/timing variables the layout uses.
  *
- * `--print-view-*` come from `shared/print-mode/print-tokens.css`, which the
+ * `--storytype-print-*` come from `@storytype/components/styles`, which the
  * sheet page imports on its own.
  */
 export const directusThemeTokens = `

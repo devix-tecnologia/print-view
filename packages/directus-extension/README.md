@@ -211,7 +211,7 @@ src/components/
   pages/sheet-page/         …
 ```
 
-The pure modules stay kebab-case (`sheet-css.ts`, `art-scale.ts`, `public-root.ts`)
+The pure modules stay kebab-case (`sheet-chrome-css.ts`, `sheet-url.ts`, `public-root.ts`)
 next to the bundle entry that uses them: the PascalCase rule is for UI
 components, and `storytype normalize` wanted to rename these too — it reads
 everything beside a component as part of it.
@@ -293,17 +293,21 @@ pnpm --filter @devix-tecnologia/print-view verify:env-down
 
 ## Print mode and colour tokens
 
-The sheet's toolbar switches between colour and black-and-white. The choice is
-kept per browser (`localStorage`, key `print-view-print-mode`) and can be forced
-per sheet with `?mode=color|bw`. In black-and-white the sheet page carries the
-class `print-view-bw`, which redefines three CSS variables:
+The composed sheet is `PrintSheetGrid` from
+[`@storytype/components`](https://www.npmjs.com/package/@storytype/components)
+(0.7.0 or newer), and the colour / black-and-white switch is its
+`usePrintMode`. The choice is kept per browser (`localStorage`, key
+`storytype-print-mode`) and can be forced per sheet with `?mode=color|bw`. In
+black and white the sheet carries the class `storytype-print-bw`, which turns
+three CSS variables grey:
 
-| variable             | colour    | black and white |
-| -------------------- | --------- | --------------- |
-| `--print-view-ink`   | `#071d35` | `#111111`       |
-| `--print-view-ink-2` | 92% ink   | `#1b1b1b`       |
-| `--print-view-muted` | `#4a5c70` | `#555555`       |
+| variable                  | colour (this extension) | black and white |
+| ------------------------- | ----------------------- | --------------- |
+| `--storytype-print-ink`   | `#071d35`               | `#111111`       |
+| `--storytype-print-ink-2` | 92% ink                 | `#1b1b1b`       |
+| `--storytype-print-muted` | `#4a5c70`               | `#555555`       |
 
-A fragment inlined in the sheet (`item_fragment_url`) that paints with these
-variables follows the mode with no code of its own; one with fixed colours
-prints as it is.
+The extension sets its colours on `.print-sheet-page`; `-ink-2` is derived
+from `-ink` there and inside the sheet. A fragment inlined in the sheet
+(`item_fragment_url`) that paints with these variables follows the mode with no
+code of its own; one with fixed colours prints as it is.

@@ -168,8 +168,8 @@ importers:
         specifier: ^10.6.0
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(react@19.3.1))(typescript@5.9.3)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(terser@5.51.4))(vue@3.5.43(typescript@5.9.3))
       '@storytype/components':
-        specifier: ^0.4.0
-        version: 0.4.0(vue@3.5.43(typescript@5.9.3))
+        specifier: ^0.7.0
+        version: 0.7.0(@lucide/vue@1.84.0(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))
       '@types/node':
         specifier: ^24.13.2
         version: 24.19.4
@@ -1037,6 +1037,11 @@ packages:
   '@layerall/core@2.1.0':
     resolution: {integrity: sha512-6SdBpBojOHkPnT5MDlbOf86fPqUCIsTaBiEF1eLhSPTUuQ5TQq72lKMGw+byk0EJP1RG5ie48vcpI8Z+Gq4tiQ==}
 
+  '@lucide/vue@1.84.0':
+    resolution: {integrity: sha512-vZ3zqp8djXeuphloLxcFuQ2ehHdorPBIHXUy6H70Z62zxUoufQOqqo+pFyQRgMiZSvVtr5oCUeF45WynvBJfbw==}
+    peerDependencies:
+      vue: '>=3.0.1'
+
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
     peerDependencies:
@@ -1813,9 +1818,10 @@ packages:
       typescript:
         optional: true
 
-  '@storytype/components@0.4.0':
-    resolution: {integrity: sha512-GDtvgo6U4RzaHVRKVfl3VOMh1BmG0XE0BaxlPWkU2IegrLctR9MKeAlhdTJdaIO3jx/agrIEiYM21wMYMD4zEQ==}
+  '@storytype/components@0.7.0':
+    resolution: {integrity: sha512-BfljjOcgc99vhW7RIYeVcWT2n0yxSXDBW4NzY4B+LrbMLB+meiHpDGkMYgS3LfH3jajxbYf9kP/x0DSFkg2CtQ==}
     peerDependencies:
+      '@lucide/vue': ^1.0.0
       vue: ^3.5.0
 
   '@testing-library/dom@10.4.2':
@@ -5198,6 +5204,10 @@ snapshots:
       '@turf/boolean-point-in-polygon': 7.4.0
       '@turf/helpers': 7.4.0
 
+  '@lucide/vue@1.84.0(vue@3.5.43(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.43(typescript@5.9.3)
+
   '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
@@ -5741,8 +5751,9 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  '@storytype/components@0.4.0(vue@3.5.43(typescript@5.9.3))':
+  '@storytype/components@0.7.0(@lucide/vue@1.84.0(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))':
     dependencies:
+      '@lucide/vue': 1.84.0(vue@3.5.43(typescript@5.9.3))
       quasar: 2.36.0
       vue: 3.5.43(typescript@5.9.3)
 

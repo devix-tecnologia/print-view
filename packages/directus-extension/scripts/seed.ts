@@ -45,7 +45,7 @@ const INACTIVE = 'Foxtrot';
  */
 const artFragment = (title: string): string => `<style>
 .demo-art{box-sizing:border-box;width:76mm;height:106mm;margin:0;padding:8mm 6mm;display:flex;flex-direction:column;
-justify-content:space-between;background:var(--print-view-ink,#071d35);color:#fff;font:600 12pt Inter,system-ui,sans-serif;
+justify-content:space-between;background:var(--storytype-print-ink,#071d35);color:#fff;font:600 12pt Inter,system-ui,sans-serif;
 print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .demo-art h1{margin:0;font-size:20pt;letter-spacing:.04em}
 .demo-art small{opacity:.8;font-weight:400}

@@ -12,14 +12,18 @@ vi.mock('@directus/extensions-sdk', () => ({
     useCollectionsStore: () => ({ getCollection: () => null }),
   }),
 }));
-vi.mock('../shared/print-mode/index.js', () => ({
-  usePrintMode: () => ({
-    printModeClass: '',
-    isBlackAndWhite: false,
-    setPrintMode: vi.fn(),
-    print: vi.fn(),
-  }),
-}));
+vi.mock(
+  '@storytype/components/composables/use-print-mode',
+  async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    usePrintMode: () => ({
+      printModeClass: '',
+      isBlackAndWhite: false,
+      setPrintMode: vi.fn(),
+      print: vi.fn(),
+    }),
+  })
+);
 
 import module, { PRINT_MODULE_ID, SHEET_ROUTE_PATH } from './index.js';
 

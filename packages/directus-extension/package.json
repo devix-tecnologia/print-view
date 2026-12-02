@@ -71,7 +71,7 @@
     "@directus/types": "^16.1.0",
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/vue3-vite": "^10.6.0",
-    "@storytype/components": "^0.4.0",
+    "@storytype/components": "^0.7.0",
     "@types/node": "^24.13.2",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vitest/coverage-v8": "^4.1.8",

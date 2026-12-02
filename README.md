@@ -55,9 +55,11 @@ Nada disto foi feito; cada item depende de decisão de Sidarta Veloso.
    - o pacote e o caminho do contrato (`@devix-tecnologia/print-view-contract`);
    - os tipos ganharam o prefixo `I` (`IPrintSettings`, `ISheetOptions`,
      `IUrlTemplateContext`);
-   - o modo de impressão é local: chave `print-view-print-mode` no
-     `localStorage` e classe `print-view-bw`, com as variáveis
-     `--print-view-ink`, `--print-view-ink-2` e `--print-view-muted` no lugar
-     das do tema de relatório. Um fragmento que pintava com as variáveis
-     antigas precisa passar a usar estas para seguir o modo preto e branco;
+   - o modo de impressão e a folha composta vêm do `@storytype/components`
+     0.7.0 (`usePrintMode`, `PrintSheetGrid`): chave `storytype-print-mode` no
+     `localStorage`, classe `storytype-print-bw` e as variáveis
+     `--storytype-print-ink`, `--storytype-print-ink-2` e
+     `--storytype-print-muted`. Um fragmento que pintava com as variáveis do
+     tema de relatório precisa passar a usar estas para seguir o modo preto e
+     branco;
    - a pasta da extensão no Directus passa a ser `extensions/print-view/`.

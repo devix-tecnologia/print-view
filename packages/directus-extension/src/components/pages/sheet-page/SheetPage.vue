@@ -2,18 +2,14 @@
   `/admin/print/sheet` — the sheet composed by this extension (strategy (b)),
   for collections that do not render a sheet of their own (`sheet_print_url`).
 
-  One document with N cells: the geometry (paper, grid, pagination, crop marks)
-  is `@storytype/components/utils/print-geometry`, the same arithmetic a
-  server-side endpoint can use. Each cell is either the collection's
-  printable fragment inlined, or its page in an iframe — see `sheet-cell.ts`.
+  One document with N cells, laid out by `PrintSheetGrid` from
+  `@storytype/components` (paper, grid, pagination, crop marks, black and
+  white). Each cell is either the collection's printable fragment inlined, or
+  its page in an iframe — see `sheet-cell.ts`.
 -->
 <template>
-  <div class="print-sheet-page" :class="printMode.printModeClass">
-    <component
-      v-if="state.status === 'ready'"
-      v-text="state.css"
-      :is="'style'"
-    />
+  <div class="print-sheet-page storytype-print-scope">
+    <component v-if="state.status === 'ready'" v-text="SHEET_CHROME_CSS" :is="'style'" />
 
     <header class="print-toolbar" v-if="state.status === 'ready'">
       <div class="print-toolbar__doc">
@@ -24,7 +20,7 @@
         {{
           t('sheetMeta', {
             count: state.itemCount,
-            pages: state.pages.length,
+            pages: pageCount,
             paper: state.paperLabel,
           })
         }}
@@ -69,70 +65,48 @@
       state.message
     }}</v-notice>
 
-    <template v-if="state.status === 'ready'">
-      <section
-        class="print-page"
-        v-for="(page, index) in state.pages"
-        :key="index"
-      >
-        <div class="print-grid">
-          <div class="print-cell" v-for="cell in page" :key="cell.cellKey">
-            <template v-if="state.cropMarks">
-              <span class="print-cell__mark print-cell__mark--tl"></span>
-              <span class="print-cell__mark print-cell__mark--tr"></span>
-              <span class="print-cell__mark print-cell__mark--bl"></span>
-              <span class="print-cell__mark print-cell__mark--br"></span>
-            </template>
-            <div class="print-cell__content">
-              <iframe
-                class="print-cell__frame"
-                v-if="cell.source.kind === 'frame'"
-                :src="cell.source.url"
-                :title="t('sheetTitle')"
-                loading="eager"
-              ></iframe>
-              <!--
-                The fragment comes from an endpoint of this same Directus, at a
-                URL an administrator wrote in `print_settings`, fetched with the
-                viewer's own session — the same trust as a display template.
-              -->
-              <!-- eslint-disable-next-line vue/no-v-html -->
-              <div
-                v-else-if="cell.source.kind === 'fragment'"
-                v-html="fragments[cell.source.url] ?? ''"
-              ></div>
-              <div class="print-cell__empty" v-else>
-                {{ t('sheetCellEmpty') }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </template>
+    <!--
+      Each fragment comes from an endpoint of this same Directus, at a URL an
+      administrator wrote in `print_settings`, fetched with the viewer's own
+      session — the same trust as a display template.
+    -->
+    <PrintSheetGrid
+      v-if="state.status === 'ready'"
+      :paper="state.paper"
+      :cell="state.cell"
+      :cells="gridCells"
+      :crop-marks="state.cropMarks"
+      :print-mode="printMode.printMode"
+      :labels="{
+        empty: t('sheetCellEmpty'),
+        frameTitle: t('sheetTitle'),
+        doesNotFit: t('sheetError', { message: notFitReason }),
+      }"
+      @layout="onLayout"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useApi, useCollection, useStores } from '@directus/extensions-sdk';
-import { usePrintMode } from '../../../shared/print-mode/index.js';
-import type { SheetPageProps } from './SheetPage.types.js';
-import '../../../shared/print-mode/print-tokens.css';
+import { usePrintMode } from '@storytype/components/composables/use-print-mode';
+import type {
+  PrintSheetGridCell,
+  PrintSheetGridLayout,
+} from '@storytype/components/templates/print-sheet-grid';
+import PrintSheetGrid from '@storytype/components/templates/print-sheet-grid';
 import {
   type CellGeometry,
-  computeSheetGrid,
   DEFAULT_FRAME_MM,
-  paginate,
+  type PaperSize,
 } from '@storytype/components/utils/print-geometry';
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import '@storytype/components/styles';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { fieldsToFetch } from '../../../layout/fields-to-fetch.js';
-import {
-  adoptFragmentCss,
-  splitFragment,
-} from '../../../layout/fragment-css.js';
 import { publicRoot } from '../../../layout/public-root.js';
 import { loadPrintSettings } from '../../../layout/use-print-settings.js';
-import { sheetCss } from '../../../module/sheet-css.js';
+import { SHEET_CHROME_CSS } from '../../../module/sheet-chrome-css.js';
 import {
   expandCopies,
   type Item,
@@ -141,6 +115,7 @@ import {
 import { parseSheetQuery } from '../../../module/sheet-query.js';
 import { MESSAGES } from '../../../shared/messages.js';
 import { type CellSource, cellSource } from '../../../shared/sheet-cell.js';
+import type { SheetPageProps } from './SheetPage.types.js';
 
 const props = defineProps<SheetPageProps>();
 
@@ -160,30 +135,36 @@ type State =
   | { status: 'notice'; type: 'info' | 'warning' | 'danger'; message: string }
   | {
       status: 'ready';
-      css: string;
-      pages: SheetCell[][];
+      paper: PaperSize;
+      cell: CellGeometry;
+      cells: SheetCell[];
       itemCount: number;
       paperLabel: string;
       cropMarks: boolean;
     };
 
 const state = ref<State>({ status: 'loading' });
-/** The fragment markup by URL, without its `<style>` — see `releaseCss`. */
+/** The raw fragment markup by URL; the sheet adopts its `<style>` once. */
 const fragments = ref<Record<string, string>>({});
-/*
- * A fragment carries its own stylesheet, and a sheet can hold two hundred
- * cells: inlined per cell that is two hundred copies of the same CSS in one
- * document. Lifted out and adopted once per distinct stylesheet, released when
- * the page is rebuilt or left.
- */
-let releaseCss: Array<() => void> = [];
+const pageCount = ref(0);
+const notFitReason = ref('');
 
-function dropCss(): void {
-  for (const release of releaseCss) release();
-  releaseCss = [];
+const gridCells = computed<PrintSheetGridCell[]>(() =>
+  state.value.status === 'ready'
+    ? state.value.cells.map(({ cellKey, source }) => ({
+        key: cellKey,
+        source:
+          source.kind === 'fragment'
+            ? { kind: 'fragment', html: fragments.value[source.url] ?? '' }
+            : source,
+      }))
+    : []
+);
+
+function onLayout(layout: PrintSheetGridLayout): void {
+  pageCount.value = layout.status === 'ready' ? layout.pageCount : 0;
+  notFitReason.value = layout.status === 'does-not-fit' ? layout.message : '';
 }
-
-onBeforeUnmount(dropCss);
 
 /** `a4` → `A4`; a custom paper reads better as its measurements. */
 function paperLabelOf(
@@ -204,7 +185,6 @@ const { info, primaryKeyField } = useCollection(collectionName);
 
 async function build(): Promise<void> {
   state.value = { status: 'loading' };
-  dropCss();
   fragments.value = {};
 
   const parsed = parseSheetQuery(props.query);
@@ -300,26 +280,15 @@ async function build(): Promise<void> {
     })
   );
 
-  try {
-    const grid = computeSheetGrid(paper, cell);
-    state.value = {
-      status: 'ready',
-      css: sheetCss(paper, cell, grid),
-      pages: paginate(cells, grid.perPage),
-      itemCount: items.length,
-      paperLabel: paperLabelOf(paperLabel, paper.widthMm, paper.heightMm),
-      cropMarks,
-    };
-  } catch (error) {
-    state.value = {
-      status: 'notice',
-      type: 'danger',
-      message: t('sheetError', {
-        message: error instanceof Error ? error.message : String(error),
-      }),
-    };
-    return;
-  }
+  state.value = {
+    status: 'ready',
+    paper,
+    cell,
+    cells,
+    itemCount: items.length,
+    paperLabel: paperLabelOf(paperLabel, paper.widthMm, paper.heightMm),
+    cropMarks,
+  };
 
   await loadFragments(cells);
 }
@@ -339,9 +308,10 @@ async function loadFragments(cells: readonly SheetCell[]): Promise<void> {
   for (const url of urls) {
     try {
       const html = (await api.get(url)).data;
-      const { css, body } = splitFragment(typeof html === 'string' ? html : '');
-      if (css) releaseCss.push(adoptFragmentCss(css));
-      fragments.value = { ...fragments.value, [url]: body };
+      fragments.value = {
+        ...fragments.value,
+        [url]: typeof html === 'string' ? html : '',
+      };
     } catch {
       // A fragment that fails leaves its cell empty; the rest of the sheet prints.
       fragments.value = { ...fragments.value, [url]: '' };
@@ -354,9 +324,8 @@ watch(() => props.query, build, { immediate: true, deep: true });
 
 <style scoped>
 /*
- * Screen-only chrome. The sheet itself is styled by the injected `sheetCss`
- * (unscoped on purpose: it also has to reach an inlined fragment's markup and
- * the `@page` rule, neither of which a scoped block can address).
+ * Screen-only chrome. The sheet itself is `PrintSheetGrid`, which injects its
+ * own global stylesheet (the `@page` rule and the grid).
  */
 .print-toolbar {
   position: sticky;
@@ -395,7 +364,7 @@ watch(() => props.query, build, { immediate: true, deep: true });
   width: 34px;
   height: 28px;
   border-radius: 6px;
-  background: var(--print-view-ink, #071d35);
+  background: var(--storytype-print-ink, #071d35);
   color: #fff;
   display: flex;
   align-items: center;
@@ -415,7 +384,7 @@ watch(() => props.query, build, { immediate: true, deep: true });
 
 .print-toolbar__meta {
   white-space: nowrap;
-  color: var(--print-view-muted, #4a5c70);
+  color: var(--storytype-print-muted, #4a5c70);
 }
 
 .print-toolbar__actions {
@@ -450,13 +419,13 @@ watch(() => props.query, build, { immediate: true, deep: true });
 
 .print-toolbar__mode[aria-pressed='true'] {
   background: #fff;
-  color: var(--print-view-ink-2, #0b2947);
+  color: var(--storytype-print-ink-2, #0b2947);
   box-shadow: 0 1px 4px rgb(15 35 55 / 14%);
 }
 
 .print-toolbar__print {
-  border: 1px solid var(--print-view-ink-2, #0b2947);
-  background: var(--print-view-ink-2, #0b2947);
+  border: 1px solid var(--storytype-print-ink-2, #0b2947);
+  background: var(--storytype-print-ink-2, #0b2947);
   color: #fff;
   border-radius: 999px;
   padding: 8px 13px;
@@ -465,5 +434,17 @@ watch(() => props.query, build, { immediate: true, deep: true });
     system-ui,
     sans-serif;
   cursor: pointer;
+}
+</style>
+
+<style>
+/*
+ * The brand colours of the sheet, on the page that holds it: `PrintSheetGrid`
+ * turns them grey in black and white, and `storytype-print-scope` derives
+ * `-ink-2` from them for the toolbar.
+ */
+.print-sheet-page {
+  --storytype-print-ink: #071d35;
+  --storytype-print-muted: #4a5c70;
 }
 </style>
