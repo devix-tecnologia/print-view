@@ -2,7 +2,7 @@
   "name": "@devix-tecnologia/print-view-contract",
   "version": "0.1.0",
   "description": "Contrato do Print View para o Directus: a coleção print_settings, seus padrões, os templates de URL e as opções de folha, em TypeScript puro, para outras extensões citarem sem depender do bundle",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
   "repository": {
     "type": "git",

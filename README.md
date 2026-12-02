@@ -34,19 +34,18 @@ Tarefas no taskin (`TASKS/`), na `develop`.
 
 ## O que falta para publicar
 
-Nada disto foi feito; cada item depende de decisão de Sidarta Veloso.
+Cada item depende de decisão de Sidarta Veloso.
 
-1. **Licença.** Os `package.json` dizem `SEE LICENSE IN LICENSE`, herdado da
-   origem, e não há arquivo `LICENSE`. A devix-stack usa MIT. Sem a escolha, o
-   pacote não deve ir ao npm.
+1. **Licença.** MIT, como a devix-stack (`LICENSE` na raiz e em cada pacote,
+   para entrar no tarball do npm).
 2. **`@devix-tecnologia/directus-schema-sdk` no npm.** Publicar a 0.1.0 da
    devix-stack e trocar o `link:` do `packages/directus-extension/package.json`
    por `^0.1.0`. Até lá, este repositório só instala onde a devix-stack estiver
    no caminho padrão, e um CI não instala.
 3. **Repositório no GitHub.** Criado em
    [devix-tecnologia/print-view](https://github.com/devix-tecnologia/print-view),
-   privado, com a `develop` como branch padrão. Falta decidir se fica público
-   (depende da licença), acrescentar `publishConfig` (registry e
+   privado, com a `develop` como branch padrão. Falta decidir se fica público,
+   acrescentar `publishConfig` (registry e
    `access: public`, como na devix-stack) e o fluxo de publicação com trusted
    publishing.
 4. **npm.** Publicar `@devix-tecnologia/print-view-contract` antes do bundle;

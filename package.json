@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Monorepo do Print View: layout de impressão genérico para o Directus e o contrato que outras extensões citam",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
   "repository": {
     "type": "git",

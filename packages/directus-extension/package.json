@@ -4,7 +4,7 @@
   "icon": "print",
   "version": "0.1.0",
   "type": "module",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "keywords": [
     "directus",
     "directus-extension",
