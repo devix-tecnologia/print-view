@@ -422,13 +422,13 @@ async function createRoles(token: string) {
   };
   const reader = await policy(
     'Print demo — settings reader',
-    'Reads print_demo and print_settings.',
-    [DEMO, SETTINGS]
+    'Reads print_demo, its art (directus_files) and print_settings.',
+    [DEMO, SETTINGS, 'directus_files']
   );
   const itemsOnly = await policy(
     'Print demo — items only',
-    'Reads print_demo, not print_settings.',
-    [DEMO]
+    'Reads print_demo and its art (directus_files), not print_settings.',
+    [DEMO, 'directus_files']
   );
 
   const role = async (
@@ -476,6 +476,17 @@ async function provePermissions() {
     throw new Error(
       `supervisor: expected the print_demo row, got ${JSON.stringify(rows)}`
     );
+  const [withArt] = await api(
+    `/items/${DEMO}?fields=art_thumb,art_fragment&limit=1`,
+    { token: supervisor }
+  );
+  for (const id of [withArt.art_thumb, withArt.art_fragment]) {
+    const art = await call(`/assets/${id}`, { token: supervisor });
+    if (art.status !== 200)
+      throw new Error(
+        `supervisor: expected 200 on the art in /assets, got ${art.status}`
+      );
+  }
 
   const operator = await login(OPERATOR);
   const denied = await call(`/items/${SETTINGS}`, { token: operator });
@@ -564,7 +575,7 @@ async function main() {
     `✓ seed: ${DEMO} with ${ACTIVE.length} active + 1 archived, preview_url, row in print_settings (composed sheet), preset layout=print`
   );
   console.log(
-    '✓ permissions proved: Supervisor reads print_settings (200), Operator does not (403)'
+    '✓ permissions proved: Supervisor reads print_settings and the art in /assets (200), Operator does not read print_settings (403)'
   );
   console.log(
     `✓ art proved: thumbnail, fragment and page of each of the ${ACTIVE.length + 1} items served 200 from /assets`

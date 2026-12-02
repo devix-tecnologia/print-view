@@ -281,15 +281,11 @@ to create `print_settings` and seeds: a demo collection `print_demo` (5 active
 items, 1 archived, row in `print_settings` without `sheet_print_url`), the
 printable art of each item uploaded as a file so the composed sheet runs against
 real same-origin URLs, a global preset `layout: print`, a **Supervisor** role
-that reads `print_settings` and an **Operator** that does not. The seed proves
+that reads `print_settings` and an **Operator** that does not; both read the
+demo items and their art (`directus_files`), so the cards and the sheet show it. The seed proves
 the schema, the 200/403 and that every item's art is served; the browser proves
 the cards, the selection, the sheet and the notices (`scripts/seed.ts` prints
 the checklist, the sheet URL and the credentials).
-
-The Supervisor role reads `print_settings` and the demo items, but not
-`directus_files`: logged in as Supervisor the cards fall back to the icon and
-the composed sheet shows empty cells, because the art lives in `/assets`. Log in
-as admin to see the art, or grant `read` on `directus_files` to that policy.
 
 ```bash
 pnpm --filter @devix-tecnologia/print-view verify:env-down
