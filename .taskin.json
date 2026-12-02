@@ -13,17 +13,9 @@
   },
   "hooks": {
     "review": {
-      "pre": [
-        "git status --porcelain"
-      ],
-      "during": [
-        "pnpm lint",
-        "pnpm typecheck",
-        "pnpm test"
-      ],
-      "post": [
-        "echo '✓ Task {{taskId}} ({{taskTitle}}) ready for review!'"
-      ]
+      "pre": ["git status --porcelain"],
+      "during": ["pnpm lint", "pnpm typecheck", "pnpm test"],
+      "post": ["echo '✓ Task {{taskId}} ({{taskTitle}}) ready for review!'"]
     }
   },
   "hookConfig": {

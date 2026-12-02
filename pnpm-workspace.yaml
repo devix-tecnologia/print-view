@@ -1,5 +1,5 @@
 packages:
-  - 'packages/*'
+  - "packages/*"
 
 # Quarentena: versão publicada há menos de 1 dia não entra no lockfile (mesmo
 # padrão da devix-stack).
