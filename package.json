@@ -5,6 +5,10 @@
   "description": "Monorepo do Print View: layout de impressão genérico para o Directus e o contrato que outras extensões citam",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devix-tecnologia/print-view"
+  },
   "packageManager": "pnpm@12.3.4",
   "type": "module",
   "scripts": {

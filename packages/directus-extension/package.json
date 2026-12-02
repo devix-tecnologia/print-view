@@ -86,5 +86,10 @@
   "dependencies": {
     "vue": "^3.5.43"
   },
-  "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)"
+  "author": "Devix Tecnologia Ltda <contato@devix.co> (https://devix.co)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devix-tecnologia/print-view",
+    "directory": "packages/directus-extension"
+  }
 }

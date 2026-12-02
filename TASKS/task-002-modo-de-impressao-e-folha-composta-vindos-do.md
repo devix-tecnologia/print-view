@@ -22,4 +22,4 @@ Troca o modo de impressão, o CSS dos fragmentos, a escala da arte e a montagem 
 
 A lista do que trocar veio da task-026 do Storytype. O `@storytype/components/styles` entra inteiro no bundle (cerca de 29 kB); só declara variáveis em `:where(:root)` e o resto é escopado, então não altera o restante do app do Directus.
 
-O taskin passou de `autopilot` para `assisted` enquanto o repositório não tem remoto: em autopilot ele tenta sincronizar com o `origin` e falha. Voltar para `autopilot` quando o remoto existir.
+O taskin passou de `autopilot` para `assisted` enquanto o repositório não tem remoto: em autopilot ele tenta sincronizar com o `origin` e falha. Voltou para `autopilot` em 02/12/2026, com o remoto criado.
