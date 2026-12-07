@@ -5,16 +5,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600;700;800;900&display=swap"
       rel="stylesheet"
     >
     <style>
     :root {
-      --verde: #00e02a;
-      --grafite: #3d4d57;
-      --escuro: #1f2f38;
-      --escuro-2: #2a3b45;
-      --cinza: #5d6b74;
+      --verde: #00e01d;
+      --grafite: #1b2f39;
+      --escuro: #1b2f39;
+      --escuro-2: #30424b;
+      --cinza: #57676f;
     }
     * {
       box-sizing: border-box;
@@ -32,28 +32,21 @@
       height: 420px;
       overflow: hidden;
       border-radius: 24px;
-      font-family: Poppins, system-ui, sans-serif;
+      font-family: "Work Sans", system-ui, sans-serif;
       background:
         radial-gradient(
           circle at 1px 1px,
-          rgb(61 77 87 / 16%) 1.2px,
+          rgb(87 103 111 / 18%) 1.2px,
           transparent 0
         )
         0 0 / 22px 22px,
-        linear-gradient(160deg, #f6f9f7 0%, #edf2f0 60%, #e6ecea 100%);
+        linear-gradient(160deg, #f6f9fa 0%, #f6f9fa 60%, #ebf1f2 100%);
     }
     .logo {
       position: absolute;
       left: 40px;
-      top: 26px;
-      font-weight: 800;
-      font-size: 26px;
-      letter-spacing: 1px;
-      color: var(--verde);
-    }
-    .logo span {
-      color: #b9c3c8;
-      font-weight: 600;
+      top: 28px;
+      height: 28px;
     }
     .handle {
       position: absolute;
@@ -62,7 +55,7 @@
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 3px;
-      color: #8e9aa1;
+      color: #57676f;
     }
     .titulo {
       position: absolute;
@@ -116,7 +109,7 @@
       color: #fff;
       font-weight: 700;
       font-size: 13px;
-      box-shadow: 0 10px 22px rgb(31 47 56 / 18%);
+      box-shadow: 0 10px 22px rgb(27 47 57 / 18%);
     }
     .cartao svg {
       width: 40px;
@@ -157,7 +150,7 @@
       transform: rotate(45deg);
     }
     .verde .check {
-      border-color: rgb(31 47 56 / 60%);
+      border-color: rgb(27 47 57 / 60%);
     }
     .seta {
       color: var(--grafite);
@@ -171,7 +164,7 @@
       height: 164px;
       background: #fff;
       border-radius: 6px;
-      box-shadow: 0 12px 26px rgb(31 47 56 / 22%);
+      box-shadow: 0 12px 26px rgb(27 47 57 / 22%);
       transform: rotate(4deg);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -190,7 +183,7 @@
     .celula::after {
       content: "";
       position: absolute;
-      border: 0 solid #9aa6ad;
+      border: 0 solid #becacc;
     }
     .celula::before {
       left: -7px;
@@ -218,7 +211,7 @@
       font-size: 13px;
       padding: 6px 12px;
       border-radius: 999px;
-      box-shadow: 0 6px 14px rgb(31 47 56 / 18%);
+      box-shadow: 0 6px 14px rgb(27 47 57 / 18%);
       transform: rotate(-4deg);
     }
     .copias b {
@@ -248,7 +241,8 @@
   </head>
   <body>
     <div class="banner">
-      <div class="logo"><span>{</span> DEVIX <span>}</span></div>
+      <!-- Logo oficial, de https://devix.co/assets/img/devix_logo.svg -->
+      <img class="logo" src="devix-logo.svg" alt="Devix">
       <div class="handle">@DEVIX-TECNOLOGIA</div>
       <h1 class="titulo">PRINT-VIEW<i>.</i></h1>
       <div class="faixa">IMPRESSÃO DE QUALQUER COLEÇÃO NO DIRECTUS</div>
