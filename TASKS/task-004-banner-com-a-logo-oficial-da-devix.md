@@ -1,6 +1,6 @@
 # 🧩 Task 004 — banner com a logo oficial da Devix
 
-- Status: pending
+- Status: done
 - Type: docs
 - Assignee: sidarta-veloso
 
