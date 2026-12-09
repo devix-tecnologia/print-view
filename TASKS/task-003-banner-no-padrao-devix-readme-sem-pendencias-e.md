@@ -15,7 +15,7 @@ README abre com o banner no padrão dos repositórios da Devix (PNG 1280x420 com
 - [x] README da raiz e dos pacotes abrindo com o banner e os badges; sem a lista de pendências
 - [x] `publishConfig` nos pacotes e `publicar.yml` com trusted publishing, no molde da devix-stack
 - [x] `@devix-tecnologia/directus-schema-sdk` no npm e o `link:` trocado por `^0.1.0`
-- [ ] Primeira publicação dos dois pacotes e o trusted publisher de cada um
+- [x] Primeira publicação dos dois pacotes (0.1.0, em 09/12/2026) e o trusted publisher de cada um
 
 ## Notes
 
