@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.13/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -13,7 +13,8 @@
       "!**/storybook-static",
       "!**/node_modules",
       "!**/.turbo",
-      "!pnpm-lock.yaml"
+      "!pnpm-lock.yaml",
+      "!docs/devix-logo.svg"
     ]
   },
   "formatter": {
@@ -32,7 +33,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "html": {
