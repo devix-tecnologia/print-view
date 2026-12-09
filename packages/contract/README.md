@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@devix-tecnologia/print-view-contract)](https://www.npmjs.com/package/@devix-tecnologia/print-view-contract)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/devix-tecnologia/print-view/blob/HEAD/LICENSE)
 
-# Print View — contract
+# Print View contract — a TypeScript library, not a Directus extension
 
 The rules of [Print View](https://github.com/devix-tecnologia/print-view/tree/HEAD/packages/directus-extension),
 the print layout for Directus, as plain TypeScript: the shape of a
@@ -11,6 +11,11 @@ the print layout for Directus, as plain TypeScript: the shape of a
 No dependencies, not even on Directus, so it runs wherever the URLs or the
 settings have to match the layout's: a Directus endpoint, a separate Node
 service, a seed script, a front-end.
+
+This package does not install anything in Directus. To print from Directus,
+install the extension,
+[`@devix-tecnologia/print-view`](https://www.npmjs.com/package/@devix-tecnologia/print-view);
+it already carries these rules inside.
 
 ## When you need it
 
