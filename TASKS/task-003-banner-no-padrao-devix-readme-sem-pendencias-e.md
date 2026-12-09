@@ -14,7 +14,7 @@ README abre com o banner no padrão dos repositórios da Devix (PNG 1280x420 com
 - [x] Banner em `docs/banner.png` (PNG 1280x420 RGBA, cantos transparentes), gerado de `docs/banner.html` por `pnpm banner`
 - [x] README da raiz e dos pacotes abrindo com o banner e os badges; sem a lista de pendências
 - [x] `publishConfig` nos pacotes e `publicar.yml` com trusted publishing, no molde da devix-stack
-- [ ] `@devix-tecnologia/directus-schema-sdk` no npm e o `link:` trocado por `^0.1.0`
+- [x] `@devix-tecnologia/directus-schema-sdk` no npm e o `link:` trocado por `^0.1.0`
 - [ ] Primeira publicação dos dois pacotes e o trusted publisher de cada um
 
 ## Notes

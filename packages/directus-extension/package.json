@@ -64,7 +64,7 @@
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build"
   },
   "devDependencies": {
-    "@devix-tecnologia/directus-schema-sdk": "link:../../../devix-stack-novo/packages/directus-schema-sdk",
+    "@devix-tecnologia/directus-schema-sdk": "^0.1.0",
     "@devix-tecnologia/print-view-contract": "workspace:^",
     "@directus/constants": "^14.4.1",
     "@directus/extensions-sdk": "^18.0.2",

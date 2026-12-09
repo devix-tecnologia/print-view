@@ -156,8 +156,8 @@ importers:
         version: 3.5.43(typescript@6.0.3)
     devDependencies:
       '@devix-tecnologia/directus-schema-sdk':
-        specifier: link:../../../devix-stack-novo/packages/directus-schema-sdk
-        version: link:../../../devix-stack-novo/packages/directus-schema-sdk
+        specifier: ^0.1.0
+        version: 0.1.0
       '@devix-tecnologia/print-view-contract':
         specifier: workspace:^
         version: link:../contract
@@ -366,6 +366,9 @@ packages:
   '@csstools/css-tokenizer@4.0.3':
     resolution: {integrity: sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==}
     engines: {node: '>=20.19.0'}
+
+  '@devix-tecnologia/directus-schema-sdk@0.1.0':
+    resolution: {integrity: sha512-j4OC37vxTvBh/aswOGmqBwwy7nDOSYY63jEux8sdraXTbt/J8JeIfy7mDMe3Lq+qI7H5IjVx2fUoOeiwiUviBA==}
 
   '@directus/ai@1.3.2':
     resolution: {integrity: sha512-HUCU24/MGcUP25T1O72IQM21vUqsA4/SjG83CmdpVfz9MJJGfq61qdi0ImLFMNsYSKE10lHhGwlRGsE+NejKUA==}
@@ -4777,6 +4780,8 @@ snapshots:
 
   '@csstools/css-tokenizer@4.0.3':
     optional: true
+
+  '@devix-tecnologia/directus-schema-sdk@0.1.0': {}
 
   '@directus/ai@1.3.2': {}
 
